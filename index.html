@@ -278,20 +278,149 @@
       background: #111827;
       color: #ffffff;
       z-index: 200;
-      padding: 28px 22px;
+      padding: 24px 20px;
       flex-direction: column;
       justify-content: space-between;
+      gap: 16px;
       overflow-y: auto;
     }
     .modal.open {
       display: flex;
     }
     .modal-text {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.65;
       word-break: keep-all;
+      white-space: pre-line;
       margin: auto 0;
+    }
+    .modal-ctrl {
+      background: #374151;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Script Analysis & Defense Box */
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .meta-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #2563eb;
+    }
+    .meta-pill.warn {
+      background: #fff2f2;
+      color: #e11d48;
+    }
+    .defense-box {
+      margin-top: 10px;
+      background: #fff9eb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      color: #78350f;
+    }
+    .defense-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #92400e;
+      font-size: 13.5px;
+    }
+    .defense-item {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #fcd34d;
+    }
+    .defense-item:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* Tease Combiner */
+    .combo-slot {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .combo-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .combo-slot-head span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #333d4b;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:active {
+      transform: scale(0.96);
+    }
+    .tease-drawer {
+      margin-top: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafbfc;
+      padding: 8px;
+    }
+    .tease-list-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .tease-list-item:last-child {
+      margin-bottom: 0;
+    }
+    .tease-list-item:hover {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+    .tease-cat-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 6px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 3px;
     }
 
     /* Bottom Navigation */
@@ -365,48 +494,126 @@
     
     <!-- 1-1. 큰 글씨 면담 대본 생성기 -->
     <div class="card">
-      <div class="card-title">📜 큰 글씨 면담 대본 변환기</div>
-      <div class="card-desc">욱해서 눈물 나거나 할 말 까먹기 방지! 속마음을 치면 논리적인 면담 대본으로 바꿔줍니다.</div>
+      <div class="card-title">📜 정밀 면담 대본 변환기</div>
+      <div class="card-desc">감정적인 속마음을 넣으면 비속어·반말을 자동 순화하고, <b>도입·팩트·요구·반박 대응</b>까지 4단 논리 대본으로 완성합니다.</div>
 
       <div class="chip-wrap">
-        <button class="chip" onclick="fillPreset('org')">📌 조직도·부서 미배정 항의</button>
-        <button class="chip" onclick="fillPreset('swear')">🤬 사무실 욕설·한숨 제지</button>
-        <button class="chip" onclick="fillPreset('leave')">🏃♀️ 조퇴·병가 쿨하게 통보</button>
+        <button class="chip" onclick="fillPreset('org')">📌 조직도·부서 미배정</button>
+        <button class="chip" onclick="fillPreset('swear')">🤬 사무실 욕설·한숨</button>
+        <button class="chip" onclick="fillPreset('leave')">🏃‍♀️ 조퇴·병가 통보</button>
+        <button class="chip" onclick="fillPreset('workload')">📦 부당한 업무 떠넘김</button>
+        <button class="chip" onclick="fillPreset('remark')">🗣️ 선 넘는 농담·꼽주기</button>
       </div>
 
-      <div style="margin-bottom:8px;">
-        <select id="targetSelect">
-          <option value="관리자">상대: 교장 / 교감 선생님 (정중·단호 모드)</option>
-          <option value="동료">상대: 부장 / 동료 교직원 (선 긋기 모드)</option>
-        </select>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div>
+          <label class="field-label">면담 상대</label>
+          <select id="targetSelect" onchange="autoRegenScript()">
+            <option value="관리자">교장 / 교감 (공식·원칙)</option>
+            <option value="상급자">부장 / 선임 (예의·선긋기)</option>
+            <option value="동료">동료 교직원 (팩트·단호)</option>
+            <option value="민원">학부모 / 외부 (규정 방어)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">핵심 목적</label>
+          <select id="goalSelect" onchange="autoRegenScript()">
+            <option value="auto">🤖 내용 자동 분석</option>
+            <option value="clarify">공식 입장·기준 확인</option>
+            <option value="stop">언행·태도 시정 요청</option>
+            <option value="workload">업무 분장·범위 조정</option>
+            <option value="leave">조퇴·병가·일정 통보</option>
+          </select>
+        </div>
       </div>
 
-      <textarea id="rawRant" placeholder="여기에 빡친 속마음을 거침없이 적어보세요..."></textarea>
+      <label class="field-label">변환 톤 (모드)</label>
+      <div class="chip-wrap" id="toneChips">
+        <button class="chip active" data-tone="polite" onclick="selectTone(this)">🕊️ 우아·외교형</button>
+        <button class="chip" data-tone="cold" onclick="selectTone(this)">🧊 냉정·팩폭형</button>
+        <button class="chip" data-tone="record" onclick="selectTone(this)">⚖️ 기록·증거형</button>
+      </div>
+
+      <textarea id="rawRant" placeholder="여기에 빡친 속마음을 반말이든 거친 말이든 편하게 적어보세요... (여러 문장 가능)"></textarea>
 
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="generateScript()">우아하게 변환</button>
-        <button class="btn btn-gray" onclick="openBigModal()">🔍 대왕 글씨 모드</button>
+        <button class="btn btn-primary" onclick="generateScript()">✨ 우아하게 정밀 변환</button>
+        <button class="btn btn-gray" style="width:110px;" onclick="openBigModal()">🔍 대왕 글씨</button>
       </div>
 
+      <div id="scriptMeta" class="meta-bar" style="display:none;"></div>
       <div id="scriptResult" class="result-box" style="display:none;"></div>
+      <div id="scriptActions" class="btn-row" style="display:none;">
+        <button class="btn btn-soft" onclick="copyText('scriptResult')">📋 대본 복사</button>
+        <button class="btn btn-gray" onclick="openBigModal()">📢 대왕 글씨로 읽기</button>
+      </div>
+      <div id="defenseBox" class="defense-box" style="display:none;"></div>
     </div>
 
-    <!-- 1-2. 티 안 나는 깐죽 멘트 -->
+    <!-- 1-2. 티 안 나는 깐죽 멘트 & 조합기 -->
     <div class="card">
-      <div class="card-title">😏 티 안 나는 깐죽 멘트 추천</div>
-      <div class="card-desc">표정은 해맑게, 말은 뼈 때리게. 삐진 사람 긁기 딱 좋은 멘트 모음입니다.</div>
+      <div class="card-title">😏 티 안 나는 깐죽 멘트 조합기 <span style="font-size:12px; color:var(--primary); font-weight:700;">36종+</span></div>
+      <div class="card-desc">표정은 해맑게, 말은 뼈 때리게! <b>오프닝 + 핵심 깐죽 + 마무리</b>를 레고처럼 조합하거나 36개 전체에서 골라 쓰세요.</div>
 
-      <select id="teaseCategory" onchange="pickTease()" style="margin-bottom:10px;">
-        <option value="sulky">삐져서 인사 안 받아주는 사람에게</option>
-        <option value="sigh">혼자 바쁜 척 한숨·짜증 내는 사람에게</option>
-        <option value="victim">자기 비하하며 눈치 주는 동료에게</option>
+      <label class="field-label">상황 선택</label>
+      <select id="teaseCategory" onchange="onTeaseCategoryChange()" style="margin-bottom:10px;">
+        <option value="all">🎲 전체 상황 랜덤 (36개)</option>
+        <option value="sulky">😶 삐져서 인사·말 안 받아주는 사람 (6개)</option>
+        <option value="sigh">😮‍💨 혼자 바쁜 척 한숨·짜증 내는 사람 (6개)</option>
+        <option value="victim">🥺 자기 비하·피해자 코스프레 눈치 주는 사람 (6개)</option>
+        <option value="nosy">🧐 쓸데없는 참견·훈수·오지랖 부리는 사람 (6개)</option>
+        <option value="pass">📦 자기 일 떠넘기거나 생색내는 사람 (6개)</option>
+        <option value="passive">🎭 회식·자리에서 은근 꼽주거나 선 넘는 사람 (6개)</option>
       </select>
 
-      <div id="teaseBox" class="highlight-box" style="font-weight:600; font-size:14.5px;"></div>
+      <label class="field-label">맵기(강도) 조절</label>
+      <div class="chip-wrap" id="spiceChips">
+        <button class="chip" data-spice="mild" onclick="selectSpice(this)">🥛 순한맛 (해맑)</button>
+        <button class="chip active" data-spice="medium" onclick="selectSpice(this)">🌶️ 중간맛 (은근 뼈때림)</button>
+        <button class="chip" data-spice="hot" onclick="selectSpice(this)">🔥 매운맛 (웃으며 직구)</button>
+      </div>
+
+      <!-- 3단 조합 슬롯 -->
+      <div class="combo-slot">
+        <div class="combo-slot-head">
+          <span>① 오프닝 쿠션 (앞 멘트)</span>
+          <button class="mini-btn" onclick="shufflePart('opener')">🔄 바꾸기</button>
+        </div>
+        <select id="openerSelect" onchange="renderCombo()"></select>
+      </div>
+
+      <div class="combo-slot">
+        <div class="combo-slot-head">
+          <span>② 핵심 깐죽 본문</span>
+          <button class="mini-btn" onclick="shufflePart('core')">🔄 바꾸기</button>
+        </div>
+        <select id="coreSelect" onchange="renderCombo()"></select>
+      </div>
+
+      <div class="combo-slot">
+        <div class="combo-slot-head">
+          <span>③ 마무리 펀치 (끝 멘트)</span>
+          <button class="mini-btn" onclick="shufflePart('closer')">🔄 바꾸기</button>
+        </div>
+        <select id="closerSelect" onchange="renderCombo()"></select>
+      </div>
+
+      <div id="teaseBox" class="highlight-box" style="font-weight:600; font-size:14.5px; line-height:1.6;"></div>
 
       <div class="btn-row">
-        <button class="btn btn-soft" onclick="pickTease()">🔄 다른 멘트 뽑기</button>
-        <button class="btn btn-gray" onclick="copyText('teaseBox')">📋 복사</button>
+        <button class="btn btn-primary" onclick="shuffleAllTease()">🎲 3단 랜덤 조합</button>
+        <button class="btn btn-gray" style="width:92px;" onclick="copyText('teaseBox')">📋 복사</button>
+        <button class="btn btn-soft" style="width:92px;" onclick="saveFavTease()">⭐ 저장</button>
+      </div>
+
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn btn-gray" id="toggleAllTeaseBtn" onclick="toggleAllTeaseList()">📚 전체 36개 멘트 펼쳐보기</button>
+      </div>
+      <div id="allTeaseDrawer" class="tease-drawer" style="display:none;"></div>
+
+      <div id="favTeaseSection" style="margin-top:12px; display:none;">
+        <div style="font-size:12.5px; font-weight:700; color:var(--sub); margin-bottom:6px;">⭐ 저장해 둔 나만의 깐죽 조합</div>
+        <div id="favTeaseList"></div>
       </div>
     </div>
 
@@ -538,9 +745,13 @@
 
 <!-- Big Font Fullscreen Modal -->
 <div id="bigModal" class="modal">
-  <div style="display:flex; justify-content:space-between; align-items:center;">
-    <span style="font-size:13px; color:#9ca3af; font-weight:700;">📢 면담용 대왕 글씨 모드</span>
-    <button onclick="closeBigModal()" style="background:#374151; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer;">닫기 ✕</button>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+    <span style="font-size:13px; color:#9ca3af; font-weight:700;">📢 면담용 대왕 글씨</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="modal-ctrl" onclick="adjustModalFont(-2)">A-</button>
+      <button class="modal-ctrl" onclick="adjustModalFont(2)">A+</button>
+      <button class="modal-ctrl" onclick="closeBigModal()">닫기 ✕</button>
+    </div>
   </div>
   <div id="bigModalText" class="modal-text"></div>
   <button class="btn btn-primary" onclick="closeBigModal()">확인 완료</button>
@@ -583,45 +794,374 @@
 
   function copyText(elementId) {
     const text = document.getElementById(elementId).innerText;
+    if (!text) return;
     navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다!'));
   }
 
-  // ==================== TAB 1 LOGIC ====================
+  function copyRawText(text) {
+    navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다!'));
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // ==================== TAB 1-1: 정밀 면담 대본 변환기 ====================
   const presets = {
-    org: "공문서 업무분장표랑 조직체계에는 내가 어느 부서에도 안 들어가 있는데, 왜 사람 많은 회식 자리에서 부서 없는 인력은 없앨 수 있다고 말씀하시나요? 기분 나쁩니다.",
-    swear: "사무실 조용한데 자꾸 한숨 쉬고 욕하면서 일하시니까 공포 분위기 조성되고 업무 집중이 안 됩니다. 욕은 자제해 주세요.",
-    leave: "요즘 컨디션이 많이 안 좋아서 며칠 쉬어야겠습니다. 공문 접수랑 학적 업무는 미리 다른 선생님께 인수인계하고 기한 내 처리하겠습니다."
+    org: {
+      target: '관리자',
+      goal: 'clarify',
+      text: "공문서 업무분장표랑 조직체계에는 내가 어느 부서에도 안 들어가 있는데, 왜 사람 많은 회식 자리에서 부서 없는 인력은 없앨 수 있다고 말씀하시나요? 진짜 어이없고 기분 나쁩니다."
+    },
+    swear: {
+      target: '동료',
+      goal: 'stop',
+      text: "사무실 조용한데 자꾸 한숨 쉬고 욕하면서 일하니까 공포 분위기 조성되고 업무 집중이 하나도 안 돼. 솔직히 너무 짜증나고 불편하니까 욕이랑 화풀이는 자제해줘."
+    },
+    leave: {
+      target: '관리자',
+      goal: 'leave',
+      text: "요즘 컨디션이 많이 안 좋아서 며칠 쉬어야겠어. 공문 접수랑 학적 업무는 미리 다른 선생님께 인수인계하고 기한 내 차질 없게 처리할게."
+    },
+    workload: {
+      target: '상급자',
+      goal: 'workload',
+      text: "업무분장에도 없는 일을 자꾸 나한테만 떠넘기니까 내 본업이 밀리고 너무 과중해. 기준 없이 일 시키는 거 이제 어렵고, 공식 업무 분장대로 정리해줘."
+    },
+    remark: {
+      target: '동료',
+      goal: 'stop',
+      text: "사람들 있는 자리에서 자꾸 농담처럼 꼽주고 선 넘는 발언 하는데 진짜 불쾌해. 듣는 사람 입장에서 기분 나쁘니까 앞으로 그런 말 하지마."
+    }
   };
 
+  let currentTone = 'polite';
+  let modalFontSize = 24;
+
   function fillPreset(key) {
-    document.getElementById('rawRant').value = presets[key];
+    const p = presets[key];
+    if (!p) return;
+    document.getElementById('rawRant').value = p.text;
+    document.getElementById('targetSelect').value = p.target;
+    document.getElementById('goalSelect').value = p.goal;
     generateScript();
   }
+
+  function selectTone(btn) {
+    document.querySelectorAll('#toneChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    currentTone = btn.dataset.tone;
+    autoRegenScript();
+  }
+
+  function autoRegenScript() {
+    if (document.getElementById('rawRant').value.trim() && document.getElementById('scriptResult').style.display !== 'none') {
+      generateScript();
+    }
+  }
+
+  // 감정·비속어 정밀 순화 사전 (품사·어미 호환 정밀 매핑)
+  const purifyRules = [
+    // 문두 거친 호칭·감탄사 제거
+    [/^(야|어이|저기요?|아니)\s*,?\s*/g, ''],
+    // 강조 비속어 부사 → 정중한 정도 부사
+    [/씨발|시발|존나|졸라|개\s*(?=짜증|어이|황당|불편|힘들|빡)/g, '상당히 '],
+    [/병신|지랄|염병|미친놈|미친년/g, '매우 부적절한 언행'],
+    [/미친\s*/g, '납득하기 어려운 '],
+    // 동사·형용사 어간 호환 순화
+    [/개빡치|개빡쳐|빡치|빡쳐/g, '업무상 수용하기 어렵'],
+    [/열받/g, '납득하기 어렵'],
+    [/뚜껑\s*열리|피가\s*거꾸로/g, '감당하기 어렵'],
+    [/못\s*해\s*먹겠어|못해먹겠어|못\s*해\s*먹겠/g, '정상적으로 수행하기 어렵'],
+    [/진짜\s*어이없|어이없|어처구니없|황당하|기가\s*막히/g, '객관적으로 납득하기 어렵'],
+    [/너무\s*짜증나서|짜증나서/g, '근무상 큰 부담이 되어'],
+    [/너무\s*짜증나|짜증나|짜증스럽/g, '근무 환경상 큰 부담이 되'],
+    [/미치겠|돌겠|숨\s*막히/g, '정상적인 업무 수행이 어렵'],
+    [/꼴보기\s*싫|재수없|정\s*떨어지/g, '협업에 상당한 어려움을 느끼'],
+    [/기분\s*나쁩니다|기분\s*나빠요?/g, '당사자로서 큰 불편함을 느끼고 있습니다'],
+    [/기분\s*나쁘|기분\s*더럽/g, '당사자로서 불편함을 느끼'],
+    [/불쾌해|불쾌하/g, '수용하기 어려운 불편함을 느끼'],
+    [/없애버릴|자르라|잘라버릴/g, '인력 조정을 언급하신'],
+    [/떠넘겨서|떠넘기니까/g, '협의 없이 일방적으로 전가하시니까'],
+    [/떠넘겨|떠넘기|짬처리하|독박\s*쓰/g, '협의 없이 일방적으로 전가하'],
+    [/꼽주|비꼬|갈구/g, '부적절한 지적을 하'],
+    [/눈치\s*주|눈치보게/g, '불필요한 심리적 압박을 주'],
+    [/갑질하/g, '부당하게 지시하'],
+    [/갑질/g, '부당한 지시'],
+    [/뒷담화|뒷담/g, '당사자 없는 자리에서의 부정적 언급'],
+    [/개무시하|무시하/g, '의견을 존중하지 않'],
+    [/욕설과\s*화풀이|욕이랑\s*화풀이/g, '거친 표현과 감정적인 언행'],
+    [/욕하면서/g, '거친 표현을 사용하며'],
+    [/욕하고/g, '거친 표현을 사용하고'],
+    [/욕은/g, '거친 표현은'],
+    [/욕설/g, '거친 표현'],
+    [/화풀이|성질\s*부리|신경질/g, '감정적인 언행'],
+    [/소리\s*지르|고함\s*치/g, '고성으로 말씀하시'],
+    [/선\s*넘는|선\s*넘/g, '적정 수준을 벗어난'],
+    [/공포\s*분위기/g, '위축되는 근무 분위기'],
+    [/하나도\s*안\s*돼|전혀\s*안\s*돼/g, '전혀 이루어지지 않습니다'],
+    [/꺼져|닥쳐|입\s*다물/g, '부적절한 언행을 중단해 주시기'],
+    // 중간 구어체 연결 보정
+    [/시키잖아/g, '지시하시는 상황이라'],
+    [/하잖아/g, '하시는 상황이라'],
+    [/이잖아/g, '인 상황이라'],
+    [/솔직히\s*/g, ''],
+    [/진짜\s*/g, '']
+  ];
+
+  function detectIssue(text) {
+    const scores = {
+      org: ['조직도', '부서', '미배정', '소속', '인력', '없앨', '자르', '회식'].filter(k => text.includes(k)).length,
+      swear: ['욕', '한숨', '공포', '화풀이', '소리', '고함', '분위기', '짜증'].filter(k => text.includes(k)).length,
+      leave: ['조퇴', '병가', '연가', '휴가', '컨디션', '병원', '쉬어', '인수인계'].filter(k => text.includes(k)).length,
+      workload: ['떠넘', '분장', '과중', '본업', '독박', '시키', '편중', '업무'].filter(k => text.includes(k)).length,
+      remark: ['농담', '꼽주', '비하', '뒷담', '무시', '선 넘', '발언', '모욕', '기분 나'].filter(k => text.includes(k)).length
+    };
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    return sorted[0][1] > 0 ? sorted[0][0] : 'general';
+  }
+
+  const issueLabels = {
+    org: '조직·소속·인력 기준',
+    swear: '사무실 언행·근무환경',
+    leave: '조퇴·병가·일정 조율',
+    workload: '업무 분장·형평성',
+    remark: '선 넘는 발언·인격 존중',
+    general: '일반 의사전달·선 긋기'
+  };
+
+  function refineSentence(sentence, target) {
+    let s = sentence.trim();
+    if (!s) return { text: '', count: 0 };
+    let count = 0;
+
+    // 1인칭·2인칭 구어체 정중화 (문맥 안전 치환)
+    s = s
+      .replace(/(^|[\s,])내가(?=[\s,]|$)/g, '$1제가')
+      .replace(/(^|[\s,])나는(?=[\s,]|$)/g, '$1저는')
+      .replace(/(^|[\s,])나를(?=[\s,]|$)/g, '$1저를')
+      .replace(/(^|[\s,])나한테/g, '$1저에게')
+      .replace(/(^|[\s,])나만/g, '$1저만')
+      .replace(/(^|[\s,])내\s+(본업|업무|역할|입장|자리|일)/g, '$1제 $2')
+      .replace(/(^|[\s,])(니가|네가)(?=[\s,]|$)/g, target === '관리자' ? '$1말씀하신 분께서' : '$1선생님께서');
+
+    // 비속어·감정어 순화
+    purifyRules.forEach(([regex, rep]) => {
+      if (regex.test(s)) {
+        count++;
+        s = s.replace(regex, rep);
+      }
+    });
+
+    // 조사·활용 미세 보정 (받침 충돌 방지)
+    s = s
+      .replace(/언행는/g, '언행은')
+      .replace(/어렵네/g, '어렵습니다.')
+      .replace(/어렵\s+자제해/g, '어려우니 자제해')
+      .replace(/전가하(?=[?.\s]|$)/g, '전가하시는 것')
+      .replace(/어렵고\s+당사자로서/g, '어렵고, 당사자로서')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    // 끝 문장부호 분리
+    const punctMatch = s.match(/([.?!~]+)$/);
+    const punct = punctMatch ? punctMatch[1] : '';
+    let body = punct ? s.slice(0, -punct.length).trim() : s;
+    const isQuestion = punct.includes('?');
+
+    // 이미 정중한 종결어미인지 확인 (ㅂ니다/습니다/세요/요 등 포괄)
+    const isPolite = /(니다|세요|아요|어요|예요|에요|나요|까요|군요|죠)$/.test(body);
+
+    if (!isPolite) {
+      if (/(하지\s*마|하지마|그만해|그만둬)$/.test(body)) {
+        body = body.replace(/(하지\s*마|하지마|그만해|그만둬)$/, '자제해 주시기 바랍니다');
+      } else if (/해\s*줘$/.test(body)) {
+        body = body.replace(/해\s*줘$/, '해 주시기 바랍니다');
+      } else if (/(줘|줄래)$/.test(body)) {
+        body = body.replace(/(줘|줄래)$/, '주시기 바랍니다');
+      } else if (/(할게|할께)$/.test(body)) {
+        body = body.replace(/(할게|할께)$/, '하겠습니다');
+      } else if (/겠어$/.test(body)) {
+        body = body.replace(/겠어$/, '겠습니다');
+      } else if (/(했어|었어|았어)$/.test(body)) {
+        body = body.replace(/어$/, '습니다');
+      } else if (/(있어|없어)$/.test(body)) {
+        body = body.replace(/어$/, '습니다');
+      } else if (/(안\s*돼|안돼)$/.test(body)) {
+        body = body.replace(/(안\s*돼|안돼)$/, '어렵습니다');
+      } else if (/돼$/.test(body)) {
+        body = body.replace(/돼$/, '됩니다');
+      } else if (/해$/.test(body)) {
+        body = body.replace(/해$/, '합니다');
+      } else if (/잖아$/.test(body)) {
+        body = body.replace(/잖아$/, '인 상황입니다');
+      } else if (/거든$/.test(body)) {
+        body = body.replace(/거든$/, '이기 때문입니다');
+      } else if (/(냐|니)$/.test(body) || isQuestion) {
+        body = body.replace(/(냐|니|야|어)$/, '') + '인지 확인하고 싶습니다';
+      } else if (/(이야|야)$/.test(body)) {
+        body = body.replace(/(이야|야)$/, '입니다');
+      } else if (/임$/.test(body)) {
+        body = body.replace(/임$/, '입니다');
+      } else if (/함$/.test(body)) {
+        body = body.replace(/함$/, '합니다');
+      } else if (/어렵$/.test(body)) {
+        body = body + '습니다';
+      } else if (/느끼$/.test(body)) {
+        body = body + '고 있습니다';
+      } else if (/되$/.test(body)) {
+        body = body + '고 있습니다';
+      } else {
+        body = body + '라는 점을 명확히 말씀드립니다';
+      }
+    }
+
+    body = body.replace(/어렵\s+자제해/g, '어려우니 자제해');
+    const finalPunct = isQuestion && /(나요|까요|세요)$/.test(body) ? '?' : '.';
+    return { text: body + finalPunct, count };
+  }
+
+  const openingMap = {
+    관리자: {
+      polite: "바쁘신 중에 죄송하지만, 업무상 꼭 확인드려야 할 사항이 있어 찾아뵈었습니다.",
+      cold: "공식적으로 확인하고 정리해야 할 사안이 있어 말씀드립니다.",
+      record: "추후 혼선을 방지하기 위해 공식적인 기준을 확인받고자 면담을 요청드렸습니다."
+    },
+    상급자: {
+      polite: "잠시 시간 괜찮으실까요? 원활한 협업을 위해 꼭 정리하고 싶은 부분이 있습니다.",
+      cold: "업무 기준과 관련해 명확히 짚고 넘어가야 할 부분이 있어 말씀드립니다.",
+      record: "업무 분장과 진행 기준에 이견이 있어 기록 차원에서 정확히 확인하려 합니다."
+    },
+    동료: {
+      polite: "잠깐 시간 되실 때 차분하게 말씀드리고 싶은 부분이 있습니다.",
+      cold: "농담이 아니라 근무상 꼭 짚어야 할 부분이라 진지하게 말씀드립니다.",
+      record: "반복되는 상황이라 앞으로의 원활한 근무를 위해 분명히 말씀드려야 할 것 같습니다."
+    },
+    민원: {
+      polite: "말씀 주신 내용 충분히 들었습니다. 다만 학교 규정과 절차에 따라 안내드리겠습니다.",
+      cold: "감정적인 대응은 어렵고, 정해진 공식 절차와 기준에 따라 말씀드리겠습니다.",
+      record: "본 사안은 관련 규정 및 공식 기록 절차에 따라 정확하게 처리하고 안내드리겠습니다."
+    }
+  };
+
+  const closingByGoal = {
+    clarify: {
+      polite: "공식 문서와 기준이 명확히 정리되어야 저 역시 흔들림 없이 제 역할을 다할 수 있습니다. 이 부분에 대한 정확한 입장을 확인 부탁드립니다.",
+      cold: "구두상의 모호한 언급이 아니라 공식 문서와 규정에 따른 정확한 기준을 말씀해 주시기 바랍니다.",
+      record: "오늘 말씀해 주신 기준과 입장을 바탕으로 저도 업무 기록에 정리해 두겠습니다. 명확한 답변 부탁드립니다."
+    },
+    stop: {
+      polite: "서로 기본적인 예의와 편안한 근무 환경이 지켜질 때 업무 효율도 올라간다고 생각합니다. 앞으로는 이 부분을 꼭 배려해 주셨으면 합니다.",
+      cold: "서로 지켜야 할 기본적인 선은 분명히 지켜져야 합니다. 동일한 상황이 반복되지 않기를 바랍니다.",
+      record: "유사한 언행이 다시 발생할 경우에는 부득이하게 공식 절차를 통해 문제 제기를 검토할 수밖에 없습니다. 각별히 유의해 주시기 바랍니다."
+    },
+    workload: {
+      polite: "공식 업무분장표에 따른 역할은 책임감 있게 수행하겠습니다. 다만 기준을 벗어난 추가 업무는 사전 협의와 합리적인 조정을 부탁드립니다.",
+      cold: "공식 업무분장에 명시된 본업을 우선 처리해야 하므로, 협의 없는 추가 업무 배정은 수용하기 어렵습니다.",
+      record: "업무 범위에 대한 혼선을 막기 위해 공식 업무분장표 기준으로 역할을 재확인하고, 변동 사항은 문서로 정리해 주시기 바랍니다."
+    },
+    leave: {
+      polite: "담당 업무는 기한 내 차질이 없도록 인수인계와 사전 정리를 마쳤습니다. 회복 후 원활히 복귀할 수 있도록 협조 부탁드립니다.",
+      cold: "필수 업무 인수인계와 기한 점검을 완료한 상태이므로, 예정대로 조퇴·휴가를 사용하겠습니다.",
+      record: "관련 복무 신청 및 업무 인수인계 내역을 모두 정리해 두었습니다. 일정 참고 부탁드립니다."
+    }
+  };
+
+  const defenseMap = {
+    org: [
+      { excuse: '"그냥 회식 자리에서 지나가는 말로 한 거야~"', reply: '"공식적인 조직·인력 관련 발언은 자리와 무관하게 당사자에게 중대한 사안입니다. 그래서 공식 입장을 확인하려는 것입니다."' },
+      { excuse: '"너무 예민하게 받아들이는 거 아니야?"', reply: '"예민함의 문제가 아니라 공식 문서에 소속이 누락된 객관적 사실에 대해 확인을 요청드리는 것입니다."' }
+    ],
+    swear: [
+      { excuse: '"혼잣말한 건데 왜 그래? 너한테 한 거 아니야."', reply: '"대상이 누구든 공용 사무 공간에서 반복되는 거친 표현은 근무 환경을 저해합니다. 앞으로 자제 부탁드립니다."' },
+      { excuse: '"내가 일이 너무 많아서 스트레스 받아서 그래."', reply: '"바쁘신 건 이해하지만, 업무 스트레스를 공용 공간의 언행으로 푸는 것은 서로 곤란합니다."' }
+    ],
+    leave: [
+      { excuse: '"지금 바쁜데 꼭 오늘 쉬어야 해?"', reply: '"공문 접수와 핵심 일정은 차질 없도록 미리 조치해 두었습니다. 건강 회복 후 정상 근무하겠습니다."' },
+      { excuse: '"다른 사람들도 다 참고 일하는데..."', reply: '"법정 복무 권리 범위 내에서 업무 공백 없이 조정한 사항입니다. 이해 부탁드립니다."' }
+    ],
+    workload: [
+      { excuse: '"원래 다 같이 돕고 사는 거지, 너무 칼같이 구네."', reply: '"협조는 사전 협의가 전제되어야 합니다. 제 본업에 지장이 가지 않도록 공식 분장 기준을 지켜주시면 좋겠습니다."' },
+      { excuse: '"네가 제일 잘하니까 부탁하는 거야~"', reply: '"좋게 봐주셔서 감사하지만, 현재 맡은 업무량만으로도 빠듯해 추가 업무는 어렵습니다."' }
+    ],
+    remark: [
+      { excuse: '"에이, 농담인데 정색하고 그래?"', reply: '"농담이라도 듣는 사람이 불쾌하다면 멈춰주시는 게 맞습니다. 다음부터는 삼가 주세요."' },
+      { excuse: '"원래 내 말투가 이래서 그래, 오해하지 마."', reply: '"말투의 의도와 별개로 직장 내에서는 서로 존중하는 표현을 사용해 주셨으면 합니다."' }
+    ],
+    general: [
+      { excuse: '"갑자기 왜 그렇게 딱딱하게 말해?"', reply: '"감정적으로 흐르지 않고 핵심만 정확히 전달드리고 싶어서 정리해서 말씀드리는 것입니다."' },
+      { excuse: '"나중에 천천히 얘기하자."', reply: '"네, 그럼 언제 다시 말씀 나눌 수 있을지 정확한 일정을 지금 잡아주시면 감사하겠습니다."' }
+    ]
+  };
 
   function generateScript() {
     const raw = document.getElementById('rawRant').value.trim();
     const target = document.getElementById('targetSelect').value;
+    const goalSel = document.getElementById('goalSelect').value;
     if (!raw) {
       showToast('먼저 속마음을 입력해 주세요!');
       return;
     }
 
-    // 비속어·감정적 표현 순화 치환
-    let cleaned = raw
-      .replace(/씨발|시발|개빡|빡치|존나|미친|병신|지랄/g, '상당히 곤란')
-      .replace(/짜증나|열받/g, '업무상 수용하기 어렵')
-      .replace(/없애버릴|자르라/g, '인력 조정을 언급하신');
+    const detected = detectIssue(raw);
+    const goal = goalSel === 'auto'
+      ? (detected === 'org' ? 'clarify' : detected === 'leave' ? 'leave' : detected === 'workload' ? 'workload' : 'stop')
+      : goalSel;
 
-    let formatted = '';
-    if (target === '관리자') {
-      formatted = `[면담 핵심 요지]\n\n"말씀드릴 부분이 있어 찾아뵈었습니다.\n\n${cleaned}\n\n공식 문서와 업무 분장 기준이 명확히 정리되어야 저 역시 혼선 없이 제 역할을 다할 수 있다고 생각합니다. 이 부분에 대한 정확한 입장을 확인하고 싶습니다."`;
-    } else {
-      formatted = `[단호한 의사 전달]\n\n"잠깐 말씀 좀 드리겠습니다. 농담이 아니라 진지하게 말씀드리는 겁니다.\n\n${cleaned}\n\n서로 기본적인 선은 지키면서 근무했으면 좋겠습니다."`;
-    }
+    // 문장 단위 분리 & 정밀 순화
+    const rawSentences = raw
+      .split(/(?<=[.?!])\s+|\n+/)
+      .map(s => s.trim())
+      .filter(Boolean);
 
+    let totalPurified = 0;
+    const refinedList = rawSentences.map(s => {
+      const r = refineSentence(s, target);
+      totalPurified += r.count;
+      return r.text;
+    }).filter(Boolean);
+
+    const intro = openingMap[target][currentTone];
+    const factBody = refinedList.join('\n');
+    const outro = closingByGoal[goal][currentTone];
+
+    const toneLabelMap = { polite: '🕊️ 우아·외교형', cold: '🧊 냉정·팩폭형', record: '⚖️ 기록·증거형' };
+
+    const formatted =
+      `[1. 도입]\n"${intro}"\n\n` +
+      `[2. 핵심 사실 전달]\n"${factBody}"\n\n` +
+      `[3. 명확한 요청]\n"${outro}"`;
+
+    // 분석 메타 바 표시
+    const metaEl = document.getElementById('scriptMeta');
+    metaEl.innerHTML = `
+      <span class="meta-pill">🎯 이슈: ${issueLabels[detected]}</span>
+      <span class="meta-pill">${toneLabelMap[currentTone]}</span>
+      <span class="meta-pill ${totalPurified > 0 ? 'warn' : ''}">✨ 순화 표현 ${totalPurified}건 · ${refinedList.length}문장 정제</span>
+    `;
+    metaEl.style.display = 'flex';
+
+    // 결과 대본 표시
     const resBox = document.getElementById('scriptResult');
     resBox.textContent = formatted;
     resBox.style.display = 'block';
+    document.getElementById('scriptActions').style.display = 'flex';
+
+    // 예상 반박 대응 멘트 표시
+    const defenses = defenseMap[detected] || defenseMap.general;
+    const defBox = document.getElementById('defenseBox');
+    defBox.innerHTML = `<strong>🛡️ 상대가 이렇게 반격할 때 즉석 대응</strong>` + defenses.map(d => `
+      <div class="defense-item">
+        <div style="color:#92400e; font-weight:700;">상대: ${d.excuse}</div>
+        <div style="margin-top:3px; color:#191f28; font-weight:600;">👉 나: ${d.reply}</div>
+      </div>
+    `).join('');
+    defBox.style.display = 'block';
   }
 
   function openBigModal() {
@@ -631,40 +1171,320 @@
     }
     const text = document.getElementById('scriptResult').textContent;
     if (!text) return;
-    document.getElementById('bigModalText').textContent = text;
+    const modalText = document.getElementById('bigModalText');
+    modalText.style.fontSize = modalFontSize + 'px';
+    modalText.textContent = text;
     document.getElementById('bigModal').classList.add('open');
+  }
+
+  function adjustModalFont(delta) {
+    modalFontSize = Math.max(16, Math.min(38, modalFontSize + delta));
+    document.getElementById('bigModalText').style.fontSize = modalFontSize + 'px';
   }
 
   function closeBigModal() {
     document.getElementById('bigModal').classList.remove('open');
   }
 
-  // 깐죽 멘트
+  // ==================== TAB 1-2: 깐죽 멘트 36종 & 3단 조합기 ====================
+  const teaseCatNames = {
+    sulky: '삐짐·인사 무시',
+    sigh: '한숨·바쁜 척',
+    victim: '자기비하·눈치',
+    nosy: '참견·오지랖',
+    pass: '일 떠넘기기',
+    passive: '꼽주기·선넘기'
+  };
+
+  // 6개 상황 × 6개 = 총 36개 핵심 깐죽 멘트
   const teaseData = {
     sulky: [
-      "어머, 오늘 목이 많이 잠기셨나 봐요~ 인사를 안 받아주시길래 걱정했잖아요! (해맑)",
-      "혹시 어제 제가 드린 말씀 아직도 마음에 담아두신 거예요? 에이, 어른이시잖아요~",
-      "좋은 아침입니다! 오늘도 표정이 아주 맑으시네요~ 화이팅!"
+      "오늘 목이 많이 잠기셨나 봐요~ 인사를 안 받아주시길래 걱정했잖아요!",
+      "어제 제가 드린 말씀 아직도 마음에 담아두신 거예요? 어른이시잖아요~",
+      "오늘 표정이 아주 맑으시네요~ 좋은 일 있으신가 봐요!",
+      "이어폰 끼고 계신 줄 알았어요~ 제 목소리가 안 들리실 정도로 집중하셨나 봐요!",
+      "기분 안 좋은 일 있으세요? 말 안 걸어드리면 서운하실까 봐 일부러 인사드렸어요~",
+      "요즘 무언 수행 중이신 거예요? 어쩐지 분위기가 아주 고요하시더라고요~"
     ],
     sigh: [
-      "아이쿠, 한숨을 너무 크게 쉬셔서 사무실 공기가 다 내려앉겠어요~ 어디 편찮으세요?",
-      "혼자 나라 구하는 일 하시는 줄 알았어요~ 너무 무리하지 마세요, 쓰러지시면 큰일 나요!",
-      "방금 영어 발음 연습하신 거죠? 깜짝 놀랐잖아요~"
+      "한숨을 너무 크게 쉬셔서 사무실 공기가 다 내려앉겠어요~ 어디 편찮으세요?",
+      "혼자 나라 구하는 일 하시는 줄 알았어요~ 쓰러지시면 큰일 나니까 쉬엄쉬엄 하세요!",
+      "방금 영어 발음 연습하신 거죠? 소리가 너무 찰져서 깜짝 놀랐잖아요~",
+      "키보드가 무슨 죄가 있다고 그렇게 세게 치세요~ 손목 나가시겠어요!",
+      "그렇게 바쁘신데 한숨 쉴 시간은 있으시네요~ 역시 멀티태스킹의 달인이세요!",
+      "주변까지 긴장하게 만드는 카리스마가 대단하세요~ 스릴러 영화 보는 줄 알았어요!"
     ],
     victim: [
-      "어머, 그 메모 본인 얘기 아니라고 몇 번을 말씀드렸는데~ 자꾸 찔려 하시니까 제가 다 민망하네요!",
-      "에이, 그렇게 자책하지 마세요. 다들 자기 할 일 하느라 남 신경 쓸 겨를 없어요~",
-      "그렇게 힘드시면 제가 대신 해드릴까요? 아, 괜찮으시구나~"
+      "그 메모 본인 얘기 아니라고 몇 번을 말씀드렸는데~ 자꾸 찔려 하시니까 제가 다 민망하네요!",
+      "그렇게 자책하지 마세요~ 다들 자기 할 일 하느라 남 신경 쓸 겨를 없어요!",
+      "그렇게 힘드시면 제가 대신 해드릴까요? 아, 그건 또 괜찮으시구나~",
+      "본인 잘못 아니라고 하시면서 왜 자꾸 저를 쳐다보세요~ 저한테 확인받고 싶으신 거예요?",
+      "세상 모든 짐을 혼자 지신 것처럼 말씀하시네요~ 주연상 받으셔도 되겠어요!",
+      "저는 아무 말도 안 했는데 혼자 결론 내리시네요~ 상상력이 진짜 풍부하세요!"
+    ],
+    nosy: [
+      "제 일까지 그렇게 세세하게 챙겨주시고~ 혹시 본인 업무는 다 끝나신 거예요?",
+      "조언 감사해요~ 근데 제가 여쭤본 건 아니어서 참고만 아주 살짝 할게요!",
+      "그렇게 잘 아시면 다음엔 아예 담당을 맡아주셔도 좋겠어요~ 믿음직하시네요!",
+      "남의 일에 열정이 정말 대단하세요~ 그 에너지로 본업 하시면 대박 나시겠어요!",
+      "제가 알아서 잘 처리하고 있는데, 걱정해주시는 마음이 너무 과하시네요~",
+      "매번 훈수 두시는 거 보니까 옛날에 선생님 중의 선생님이셨나 봐요~"
+    ],
+    pass: [
+      "어머, 본인 업무를 저한테 양보해주시는 건가요? 배려가 지나치시네요~",
+      "이거 원래 담당이 따로 계신 걸로 아는데, 혹시 업무분장표가 바뀌었나요?",
+      "저도 제 일이 꽉 차 있어서요~ 먼저 하시던 분이 마무리하시는 게 제일 깔끔할 것 같아요!",
+      "생색은 다 내시고 정작 마무리는 저한테 주시네요~ 역할 분담이 아주 독특하세요!",
+      "그렇게 간단한 일이면 직접 5분만 투자하셔도 금방 끝나실 텐데요~ 화이팅!",
+      "혹시 제가 제일 만만해서 부탁하시는 건 아니죠? 웃으면서 여쭤보는 거예요~"
+    ],
+    passive: [
+      "방금 농담이신 거죠? 웃어야 하는 타이밍을 놓쳤네요, 죄송해요~",
+      "사람 많은 자리에서 그런 말씀 하시는 용기가 진짜 대단하세요~ 저라면 못 했을 텐데요!",
+      "그 말씀, 다른 분들 앞에서도 똑같이 하실 수 있으시죠? 그냥 궁금해서요~",
+      "표정은 웃고 계신데 말에 가시가 살짝 있네요~ 요즘 많이 예민하신가 봐요!",
+      "그런 식으로 말씀하시면 오해받기 딱 좋으세요~ 아끼는 마음에서 드리는 말씀이에요!",
+      "방금 하신 말씀 너무 인상 깊어서 메모해 둘 뻔했어요~ 역시 어휘력이 남다르세요!"
     ]
   };
 
-  function pickTease() {
+  // 강도별 오프닝 쿠션 (총 15개 + 없음)
+  const teaseOpeners = {
+    mild: [
+      { label: "(오프닝 없이 바로 본문)", text: "" },
+      { label: "어머~ (해맑)", text: "어머~" },
+      { label: "선생님, 진짜 걱정돼서 여쭤보는데요~", text: "선생님, 진짜 걱정돼서 여쭤보는데요~" },
+      { label: "아이쿠~", text: "아이쿠~" },
+      { label: "제가 눈치가 없어서 그러는데요,", text: "제가 눈치가 없어서 그러는데요," },
+      { label: "좋은 아침이에요! 근데", text: "좋은 아침이에요! 근데" }
+    ],
+    medium: [
+      { label: "(오프닝 없이 바로 본문)", text: "" },
+      { label: "혹시 제가 잘못 본 건가요?", text: "혹시 제가 잘못 본 건가요?" },
+      { label: "와, 진짜 대단하시네요~", text: "와, 진짜 대단하시네요~" },
+      { label: "기분 나쁘게 듣지 마시고요~", text: "기분 나쁘게 듣지 마시고요~" },
+      { label: "방금 너무 신기해서 여쭤보는데요,", text: "방금 너무 신기해서 여쭤보는데요," },
+      { label: "에이, 설마요~", text: "에이, 설마요~" }
+    ],
+    hot: [
+      { label: "(오프닝 없이 바로 본문)", text: "" },
+      { label: "제가 오해할 뻔했잖아요~", text: "제가 오해할 뻔했잖아요~" },
+      { label: "진심으로 궁금해서 여쭤보는 건데요,", text: "진심으로 궁금해서 여쭤보는 건데요," },
+      { label: "어쩜 매번 한결같으세요~", text: "어쩜 매번 한결같으세요~" },
+      { label: "웃으면서 말씀드리는 건데,", text: "웃으면서 말씀드리는 건데," },
+      { label: "솔직히 조금 놀랐어요~", text: "솔직히 조금 놀랐어요~" }
+    ]
+  };
+
+  // 강도별 마무리 펀치 (총 15개 + 없음)
+  const teaseClosers = {
+    mild: [
+      { label: "(마무리 없이 깔끔하게)", text: "" },
+      { label: "오늘도 화이팅입니다! (해맑)", text: "오늘도 화이팅입니다! (해맑)" },
+      { label: "아, 그냥 걱정돼서요~ ㅎㅎ", text: "아, 그냥 걱정돼서요~ ㅎㅎ" },
+      { label: "편하게 근무하세요~!", text: "편하게 근무하세요~!" },
+      { label: "저는 이만 제 할 일 하러 가볼게요!", text: "저는 이만 제 할 일 하러 가볼게요!" },
+      { label: "덕분에 오늘도 많이 배웁니다~", text: "덕분에 오늘도 많이 배웁니다~" }
+    ],
+    medium: [
+      { label: "(마무리 없이 깔끔하게)", text: "" },
+      { label: "역시 대인배시라 신경 안 쓰시죠? ㅎㅎ", text: "역시 대인배시라 신경 안 쓰시죠? ㅎㅎ" },
+      { label: "기분 상하시라고 한 말은 아니에요~ 아시죠?", text: "기분 상하시라고 한 말은 아니에요~ 아시죠?" },
+      { label: "아, 대답은 안 하셔도 돼요~", text: "아, 대답은 안 하셔도 돼요~" },
+      { label: "그냥 혼잣말이었어요, 신경 쓰지 마세요~", text: "그냥 혼잣말이었어요, 신경 쓰지 마세요~" },
+      { label: "다음엔 더 좋은 모습 기대할게요! ^^", text: "다음엔 더 좋은 모습 기대할게요! ^^" }
+    ],
+    hot: [
+      { label: "(마무리 없이 깔끔하게)", text: "" },
+      { label: "혹시 찔리신 건 아니죠? 농담이에요~ ㅎㅎ", text: "혹시 찔리신 건 아니죠? 농담이에요~ ㅎㅎ" },
+      { label: "이 정도 농담은 웃고 넘기실 수 있죠?", text: "이 정도 농담은 웃고 넘기실 수 있죠?" },
+      { label: "서로 얼굴 붉힐 일은 없었으면 좋겠네요~ ^^", text: "서로 얼굴 붉힐 일은 없었으면 좋겠네요~ ^^" },
+      { label: "자, 이제 각자 본업에 집중해 볼까요~?", text: "자, 이제 각자 본업에 집중해 볼까요~?" },
+      { label: "말씀하신 그대로 돌려드리는 거니까 오해 없으시죠?", text: "말씀하신 그대로 돌려드리는 거니까 오해 없으시죠?" }
+    ]
+  };
+
+  let currentSpice = 'medium';
+  let allTeaseOpen = false;
+  let favTeases = JSON.parse(localStorage.getItem('boyoung_fav_teases') || '[]');
+
+  function getFilteredCoreList() {
     const cat = document.getElementById('teaseCategory').value;
-    const list = teaseData[cat];
-    const randomLine = list[Math.floor(Math.random() * list.length)];
-    document.getElementById('teaseBox').textContent = randomLine;
+    if (cat === 'all') {
+      return Object.entries(teaseData).flatMap(([k, arr]) =>
+        arr.map(text => ({ cat: k, text }))
+      );
+    }
+    return (teaseData[cat] || []).map(text => ({ cat, text }));
   }
-  pickTease();
+
+  function populateTeaseSelects(keepCoreText) {
+    const openerSel = document.getElementById('openerSelect');
+    const closerSel = document.getElementById('closerSelect');
+    const coreSel = document.getElementById('coreSelect');
+
+    const openers = teaseOpeners[currentSpice];
+    const closers = teaseClosers[currentSpice];
+    const cores = getFilteredCoreList();
+
+    openerSel.innerHTML = openers.map((o, i) => `<option value="${i}">${escapeHtml(o.label)}</option>`).join('');
+    closerSel.innerHTML = closers.map((c, i) => `<option value="${i}">${escapeHtml(c.label)}</option>`).join('');
+    coreSel.innerHTML = cores.map((item, i) => {
+      const prefix = document.getElementById('teaseCategory').value === 'all' ? `[${teaseCatNames[item.cat]}] ` : '';
+      const shortTxt = item.text.length > 34 ? item.text.slice(0, 34) + '…' : item.text;
+      return `<option value="${i}" data-full="${escapeHtml(item.text)}">${escapeHtml(prefix + shortTxt)}</option>`;
+    }).join('');
+
+    if (keepCoreText) {
+      const idx = cores.findIndex(c => c.text === keepCoreText);
+      if (idx >= 0) coreSel.value = String(idx);
+    }
+  }
+
+  function renderCombo() {
+    const openers = teaseOpeners[currentSpice];
+    const closers = teaseClosers[currentSpice];
+    const cores = getFilteredCoreList();
+
+    const opIdx = parseInt(document.getElementById('openerSelect').value, 10) || 0;
+    const coreIdx = parseInt(document.getElementById('coreSelect').value, 10) || 0;
+    const clIdx = parseInt(document.getElementById('closerSelect').value, 10) || 0;
+
+    const opener = (openers[opIdx] || { text: '' }).text;
+    let core = (cores[coreIdx] || { text: '' }).text;
+    const closer = (closers[clIdx] || { text: '' }).text;
+
+    // 오프닝과 본문 앞 감탄사 중복 자연스럽게 제거
+    if (opener) {
+      core = core.replace(/^(어머,\s*|아이쿠,\s*|에이,\s*|혹시\s*)/, '');
+    }
+
+    const combined = [opener, core, closer].filter(Boolean).join(' ');
+    document.getElementById('teaseBox').textContent = combined;
+  }
+
+  function selectSpice(btn) {
+    document.querySelectorAll('#spiceChips .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    currentSpice = btn.dataset.spice;
+    const prevCore = getFilteredCoreList()[parseInt(document.getElementById('coreSelect').value, 10) || 0]?.text;
+    populateTeaseSelects(prevCore);
+    // 새 강도의 랜덤 오프닝/마무리로 바로 체감되게 세팅
+    document.getElementById('openerSelect').value = String(1 + Math.floor(Math.random() * (teaseOpeners[currentSpice].length - 1)));
+    document.getElementById('closerSelect').value = String(1 + Math.floor(Math.random() * (teaseClosers[currentSpice].length - 1)));
+    renderCombo();
+  }
+
+  function onTeaseCategoryChange() {
+    populateTeaseSelects();
+    shufflePart('core');
+    if (allTeaseOpen) renderAllTeaseDrawer();
+  }
+
+  function shufflePart(part) {
+    if (part === 'opener') {
+      const len = teaseOpeners[currentSpice].length;
+      document.getElementById('openerSelect').value = String(Math.floor(Math.random() * len));
+    } else if (part === 'core') {
+      const len = getFilteredCoreList().length;
+      document.getElementById('coreSelect').value = String(Math.floor(Math.random() * len));
+    } else if (part === 'closer') {
+      const len = teaseClosers[currentSpice].length;
+      document.getElementById('closerSelect').value = String(Math.floor(Math.random() * len));
+    }
+    renderCombo();
+  }
+
+  function shuffleAllTease() {
+    const opLen = teaseOpeners[currentSpice].length;
+    const coreLen = getFilteredCoreList().length;
+    const clLen = teaseClosers[currentSpice].length;
+    document.getElementById('openerSelect').value = String(1 + Math.floor(Math.random() * (opLen - 1)));
+    document.getElementById('coreSelect').value = String(Math.floor(Math.random() * coreLen));
+    document.getElementById('closerSelect').value = String(1 + Math.floor(Math.random() * (clLen - 1)));
+    renderCombo();
+  }
+
+  function toggleAllTeaseList() {
+    allTeaseOpen = !allTeaseOpen;
+    const drawer = document.getElementById('allTeaseDrawer');
+    const btn = document.getElementById('toggleAllTeaseBtn');
+    if (allTeaseOpen) {
+      renderAllTeaseDrawer();
+      drawer.style.display = 'block';
+      btn.textContent = '🔼 전체 멘트 목록 접기';
+    } else {
+      drawer.style.display = 'none';
+      btn.textContent = '📚 전체 36개 멘트 펼쳐보기';
+    }
+  }
+
+  function renderAllTeaseDrawer() {
+    const list = getFilteredCoreList();
+    const drawer = document.getElementById('allTeaseDrawer');
+    drawer.innerHTML = list.map((item, idx) => `
+      <div class="tease-list-item" onclick="pickCoreFromDrawer(${idx})">
+        <div>
+          <span class="tease-cat-tag">${teaseCatNames[item.cat]}</span>
+          <div>${escapeHtml(item.text)}</div>
+        </div>
+        <span style="font-size:12px; color:var(--primary); font-weight:700; white-space:nowrap;">담기</span>
+      </div>
+    `).join('');
+  }
+
+  function pickCoreFromDrawer(idx) {
+    document.getElementById('coreSelect').value = String(idx);
+    renderCombo();
+    showToast('조합기에 멘트를 담았습니다!');
+  }
+
+  function saveFavTease() {
+    const text = document.getElementById('teaseBox').textContent.trim();
+    if (!text) return;
+    if (favTeases.includes(text)) {
+      showToast('이미 저장된 조합입니다!');
+      return;
+    }
+    favTeases.unshift(text);
+    localStorage.setItem('boyoung_fav_teases', JSON.stringify(favTeases));
+    renderFavTeases();
+    showToast('⭐ 나만의 깐죽 조합에 저장했습니다!');
+  }
+
+  function deleteFavTease(idx) {
+    favTeases.splice(idx, 1);
+    localStorage.setItem('boyoung_fav_teases', JSON.stringify(favTeases));
+    renderFavTeases();
+  }
+
+  function renderFavTeases() {
+    const sec = document.getElementById('favTeaseSection');
+    const listEl = document.getElementById('favTeaseList');
+    if (favTeases.length === 0) {
+      sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    listEl.innerHTML = favTeases.map((txt, idx) => `
+      <div class="log-item">
+        <span style="flex:1;">${escapeHtml(txt)}</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="mini-btn" onclick="copyFavTease(${idx})">복사</button>
+          <button onclick="deleteFavTease(${idx})" style="border:none; background:none; color:#999; font-size:15px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function copyFavTease(idx) {
+    if (favTeases[idx]) copyRawText(favTeases[idx]);
+  }
+
+  // 초기 깐죽 조합기 세팅
+  populateTeaseSelects();
+  shuffleAllTease();
+  renderFavTeases();
 
   // 분노 로그 (SpeechRecognition + LocalStorage)
   let logs = JSON.parse(localStorage.getItem('boyoung_logs') || '[]');
@@ -676,8 +1496,8 @@
     container.innerHTML = logs.map((item, idx) => `
       <div class="log-item">
         <div>
-          <span class="log-time">${item.time}</span>
-          <span>${item.text}</span>
+          <span class="log-time">${escapeHtml(item.time)}</span>
+          <span>${escapeHtml(item.text)}</span>
         </div>
         <button onclick="deleteLog(${idx})" style="border:none; background:none; color:#999; font-size:15px; cursor:pointer;">✕</button>
       </div>
