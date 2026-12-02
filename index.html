@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>보영 전용 생존 키트 🛠️</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #191f28;
+      --sub: #6b7684;
+      --border: #e5e8eb;
+      --primary: #3182f6;
+      --primary-light: #e8f3ff;
+      --danger: #f04452;
+      --danger-light: #ffeeee;
+      --success: #00b493;
+      --success-light: #e5f9f5;
+      --purple: #7c4dff;
+      --purple-light: #f2edff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    header p {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-bottom: 14px;
+    }
+
+    /* Inputs & Buttons */
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fafbfc;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-soft { background: var(--primary-light); color: var(--primary); }
+    .btn-gray { background: #eef1f5; color: #333d4b; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #4e5968;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip.active, .chip:active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Result Boxes */
+    .result-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    .highlight-box {
+      background: var(--primary-light);
+      border: 1px solid #cce3ff;
+      color: #1b4b91;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    /* Grid for Calculator */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Timer Display */
+    .timer-display {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--success);
+      padding: 12px 0;
+      background: var(--success-light);
+      border-radius: 14px;
+      margin: 10px 0;
+    }
+
+    /* Task List */
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .task-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--purple);
+    }
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--sub);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+    .badge-1 { background: #ffeeee; color: #f04452; }
+    .badge-2 { background: #fff5e5; color: #e67e00; }
+    .badge-3 { background: #eef1f5; color: #4e5968; }
+
+    /* Log items */
+    .log-item {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .log-time {
+      font-size: 11px;
+      color: var(--sub);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Big Text Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #111827;
+      color: #ffffff;
+      z-index: 200;
+      padding: 28px 22px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal-text {
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.65;
+      word-break: keep-all;
+      margin: auto 0;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .nav-btn span.icon {
+      font-size: 20px;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 31, 40, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 300;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>보영 전용 생존 키트 🛠️</h1>
+  <p>우아한 팩폭 · 마운자로 생존 · 뇌정지 방지 비서</p>
+</header>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: 팩폭 & 깐죽 대본 ==================== -->
+  <section id="tab1" class="tab-panel active">
+    
+    <!-- 1-1. 큰 글씨 면담 대본 생성기 -->
+    <div class="card">
+      <div class="card-title">📜 큰 글씨 면담 대본 변환기</div>
+      <div class="card-desc">욱해서 눈물 나거나 할 말 까먹기 방지! 속마음을 치면 논리적인 면담 대본으로 바꿔줍니다.</div>
+
+      <div class="chip-wrap">
+        <button class="chip" onclick="fillPreset('org')">📌 조직도·부서 미배정 항의</button>
+        <button class="chip" onclick="fillPreset('swear')">🤬 사무실 욕설·한숨 제지</button>
+        <button class="chip" onclick="fillPreset('leave')">🏃♀️ 조퇴·병가 쿨하게 통보</button>
+      </div>
+
+      <div style="margin-bottom:8px;">
+        <select id="targetSelect">
+          <option value="관리자">상대: 교장 / 교감 선생님 (정중·단호 모드)</option>
+          <option value="동료">상대: 부장 / 동료 교직원 (선 긋기 모드)</option>
+        </select>
+      </div>
+
+      <textarea id="rawRant" placeholder="여기에 빡친 속마음을 거침없이 적어보세요..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="generateScript()">우아하게 변환</button>
+        <button class="btn btn-gray" onclick="openBigModal()">🔍 대왕 글씨 모드</button>
+      </div>
+
+      <div id="scriptResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- 1-2. 티 안 나는 깐죽 멘트 -->
+    <div class="card">
+      <div class="card-title">😏 티 안 나는 깐죽 멘트 추천</div>
+      <div class="card-desc">표정은 해맑게, 말은 뼈 때리게. 삐진 사람 긁기 딱 좋은 멘트 모음입니다.</div>
+
+      <select id="teaseCategory" onchange="pickTease()" style="margin-bottom:10px;">
+        <option value="sulky">삐져서 인사 안 받아주는 사람에게</option>
+        <option value="sigh">혼자 바쁜 척 한숨·짜증 내는 사람에게</option>
+        <option value="victim">자기 비하하며 눈치 주는 동료에게</option>
+      </select>
+
+      <div id="teaseBox" class="highlight-box" style="font-weight:600; font-size:14.5px;"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-soft" onclick="pickTease()">🔄 다른 멘트 뽑기</button>
+        <button class="btn btn-gray" onclick="copyText('teaseBox')">📋 복사</button>
+      </div>
+    </div>
+
+    <!-- 1-3. 욱한 직후 음성/텍스트 분노 로그 -->
+    <div class="card">
+      <div class="card-title">🎙️ "내가 방금 뭐랬지?" 분노 로그</div>
+      <div class="card-desc">화나서 한마디 뱉고 기억 안 날 때 바로 기록해 두세요.</div>
+
+      <div class="btn-row" style="margin-top:0; margin-bottom:8px;">
+        <button class="btn btn-danger" id="micBtn" onclick="toggleSpeech()">🎤 음성으로 바로 기록</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="logInput" placeholder="직접 입력 후 저장 가능" />
+        <button class="btn btn-gray" style="width:74px;" onclick="addLog()">저장</button>
+      </div>
+      <div id="logList"></div>
+    </div>
+
+  </section>
+
+  <!-- ==================== TAB 2: 마운자로 & 조퇴 계산기 ==================== -->
+  <section id="tab2" class="tab-panel">
+
+    <!-- 2-1. 냄새·식감 필터링 식단 추천 -->
+    <div class="card">
+      <div class="card-title">🥗 마운자로 생존 식단 뽑기</div>
+      <div class="card-desc">냄새 민감 & 물컹 식감 극혐 맞춤! 탈모·저혈압 막아주는 단백질·철분 메뉴입니다.</div>
+
+      <div class="chip-wrap" id="foodFilters">
+        <button class="chip active" data-tag="noSmell" onclick="toggleFilter(this)">👃 냄새 거의 없음</button>
+        <button class="chip active" data-tag="noMushy" onclick="toggleFilter(this)">🚫 물컹거림 0%</button>
+        <button class="chip active" data-tag="hairBp" onclick="toggleFilter(this)">💪 탈모·저혈압 방어</button>
+      </div>
+
+      <button class="btn btn-success" onclick="recommendFood()">🎲 지금 먹을 수 있는 메뉴 추천</button>
+
+      <div id="foodResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- 2-2. 양치 헛구역질 방지 타이머 -->
+    <div class="card">
+      <div class="card-title">🪥 양치 헛구역질 방지 타이머</div>
+      <div class="card-desc">식사나 물 섭취 직후 바로 칫솔 넣으면 올라옵니다. 위장 진정 시간만 버티세요!</div>
+
+      <div class="timer-display" id="timerDisplay">20:00</div>
+
+      <div class="btn-row">
+        <button class="btn btn-soft" onclick="startTimer(15)">15분 (물·간식 후)</button>
+        <button class="btn btn-success" onclick="startTimer(20)">20분 (식사 후)</button>
+        <button class="btn btn-gray" style="width:74px;" onclick="resetTimer()">초기화</button>
+      </div>
+      <p style="font-size:12px; color:var(--sub); margin-top:10px;">
+        💡 <b>꿀팁:</b> 양치 전 찬물로 입안 먼저 헹구고, 혀 안쪽 깊숙이 닦는 건 잠시 패스하세요.
+      </p>
+    </div>
+
+    <!-- 2-3. 1시간 단위 연가·조퇴 계산기 -->
+    <div class="card">
+      <div class="card-title">⏰ 연가·조퇴 시간 계산기</div>
+      <div class="card-desc">근무시간 <b>08:10 ~ 16:10 (1일 8시간)</b> 기준으로 남은 연가와 실제 퇴근 시각을 계산합니다.</div>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">연간 총 연가 (일)</label>
+          <input type="number" id="totalDays" value="22" oninput="calcLeave()" />
+        </div>
+        <div>
+          <label class="field-label">이미 쓴 연가 (일)</label>
+          <input type="number" id="usedDays" value="3" oninput="calcLeave()" />
+        </div>
+        <div>
+          <label class="field-label">쪼개 쓴 시간 (시간)</label>
+          <input type="number" id="usedHours" value="4" oninput="calcLeave()" />
+        </div>
+        <div>
+          <label class="field-label">오늘 쓸 조퇴 (시간)</label>
+          <select id="todayLeave" onchange="calcLeave()">
+            <option value="1">1시간 조퇴</option>
+            <option value="2" selected>2시간 조퇴</option>
+            <option value="3">3시간 조퇴</option>
+            <option value="4">4시간 (반차)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="leaveResult" class="highlight-box"></div>
+    </div>
+
+  </section>
+
+  <!-- ==================== TAB 3: 업무 순서 & 단어 찾기 ==================== -->
+  <section id="tab3" class="tab-panel">
+
+    <!-- 3-1. 1분 업무 순서 자동 정렬기 -->
+    <div class="card">
+      <div class="card-title">⚡ 뇌정지 방지 1분 업무 순서표</div>
+      <div class="card-desc">할 일이 엉켜서 버벅거릴 때 대충 적어 넣으세요. 급한 순서대로 쪼개드립니다.</div>
+
+      <textarea id="taskInput" placeholder="예: 공문 접수하기, 학적 처리, 교감쌤 결재받기, 떡볶이 재료 사기 (쉼표나 줄바꿈으로 구분)"></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="sortTasks()">우선순위 자동 정렬</button>
+        <button class="btn btn-gray" style="width:96px;" onclick="fillSampleTasks()">예시 넣기</button>
+      </div>
+
+      <div id="taskList" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- 3-2. 혀끝 단어 스무고개 -->
+    <div class="card">
+      <div class="card-title">🧠 혀끝 단어 스무고개</div>
+      <div class="card-desc">"아 그 단어 뭐였지?" 싶을 때 느낌이나 상황을 치면 바로 찾아줍니다.</div>
+
+      <input type="text" id="wordSearch" placeholder="예: 수익 가져가는 플랫폼, 목에 뭐 걸린 느낌, 일어날 때 어지러움..." oninput="searchWord()" />
+
+      <div class="chip-wrap" style="margin-top:8px;">
+        <button class="chip" onclick="quickWord('수익')">수익 배분 플랫폼</button>
+        <button class="chip" onclick="quickWord('목')">목 막힌 식도염</button>
+        <button class="chip" onclick="quickWord('저혈압')">일어날 때 어지러움</button>
+        <button class="chip" onclick="quickWord('객관')">내 모습 객관적 보기</button>
+      </div>
+
+      <div id="wordResults"></div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- Big Font Fullscreen Modal -->
+<div id="bigModal" class="modal">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span style="font-size:13px; color:#9ca3af; font-weight:700;">📢 면담용 대왕 글씨 모드</span>
+    <button onclick="closeBigModal()" style="background:#374151; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:700; cursor:pointer;">닫기 ✕</button>
+  </div>
+  <div id="bigModalText" class="modal-text"></div>
+  <button class="btn btn-primary" onclick="closeBigModal()">확인 완료</button>
+</div>
+
+<!-- Toast -->
+<div id="toast">복사되었습니다!</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('tab1', this)">
+    <span class="icon">🔥</span>
+    <span>팩폭·깐죽</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('tab2', this)">
+    <span class="icon">💊</span>
+    <span>마운자로·조퇴</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('tab3', this)">
+    <span class="icon">🧩</span>
+    <span>업무·단어찾기</span>
+  </button>
+</nav>
+
+<script>
+  // --- Navigation & Toast ---
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function copyText(elementId) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다!'));
+  }
+
+  // ==================== TAB 1 LOGIC ====================
+  const presets = {
+    org: "공문서 업무분장표랑 조직체계에는 내가 어느 부서에도 안 들어가 있는데, 왜 사람 많은 회식 자리에서 부서 없는 인력은 없앨 수 있다고 말씀하시나요? 기분 나쁩니다.",
+    swear: "사무실 조용한데 자꾸 한숨 쉬고 욕하면서 일하시니까 공포 분위기 조성되고 업무 집중이 안 됩니다. 욕은 자제해 주세요.",
+    leave: "요즘 컨디션이 많이 안 좋아서 며칠 쉬어야겠습니다. 공문 접수랑 학적 업무는 미리 다른 선생님께 인수인계하고 기한 내 처리하겠습니다."
+  };
+
+  function fillPreset(key) {
+    document.getElementById('rawRant').value = presets[key];
+    generateScript();
+  }
+
+  function generateScript() {
+    const raw = document.getElementById('rawRant').value.trim();
+    const target = document.getElementById('targetSelect').value;
+    if (!raw) {
+      showToast('먼저 속마음을 입력해 주세요!');
+      return;
+    }
+
+    // 비속어·감정적 표현 순화 치환
+    let cleaned = raw
+      .replace(/씨발|시발|개빡|빡치|존나|미친|병신|지랄/g, '상당히 곤란')
+      .replace(/짜증나|열받/g, '업무상 수용하기 어렵')
+      .replace(/없애버릴|자르라/g, '인력 조정을 언급하신');
+
+    let formatted = '';
+    if (target === '관리자') {
+      formatted = `[면담 핵심 요지]\n\n"말씀드릴 부분이 있어 찾아뵈었습니다.\n\n${cleaned}\n\n공식 문서와 업무 분장 기준이 명확히 정리되어야 저 역시 혼선 없이 제 역할을 다할 수 있다고 생각합니다. 이 부분에 대한 정확한 입장을 확인하고 싶습니다."`;
+    } else {
+      formatted = `[단호한 의사 전달]\n\n"잠깐 말씀 좀 드리겠습니다. 농담이 아니라 진지하게 말씀드리는 겁니다.\n\n${cleaned}\n\n서로 기본적인 선은 지키면서 근무했으면 좋겠습니다."`;
+    }
+
+    const resBox = document.getElementById('scriptResult');
+    resBox.textContent = formatted;
+    resBox.style.display = 'block';
+  }
+
+  function openBigModal() {
+    const resBox = document.getElementById('scriptResult');
+    if (resBox.style.display === 'none' || !resBox.textContent) {
+      generateScript();
+    }
+    const text = document.getElementById('scriptResult').textContent;
+    if (!text) return;
+    document.getElementById('bigModalText').textContent = text;
+    document.getElementById('bigModal').classList.add('open');
+  }
+
+  function closeBigModal() {
+    document.getElementById('bigModal').classList.remove('open');
+  }
+
+  // 깐죽 멘트
+  const teaseData = {
+    sulky: [
+      "어머, 오늘 목이 많이 잠기셨나 봐요~ 인사를 안 받아주시길래 걱정했잖아요! (해맑)",
+      "혹시 어제 제가 드린 말씀 아직도 마음에 담아두신 거예요? 에이, 어른이시잖아요~",
+      "좋은 아침입니다! 오늘도 표정이 아주 맑으시네요~ 화이팅!"
+    ],
+    sigh: [
+      "아이쿠, 한숨을 너무 크게 쉬셔서 사무실 공기가 다 내려앉겠어요~ 어디 편찮으세요?",
+      "혼자 나라 구하는 일 하시는 줄 알았어요~ 너무 무리하지 마세요, 쓰러지시면 큰일 나요!",
+      "방금 영어 발음 연습하신 거죠? 깜짝 놀랐잖아요~"
+    ],
+    victim: [
+      "어머, 그 메모 본인 얘기 아니라고 몇 번을 말씀드렸는데~ 자꾸 찔려 하시니까 제가 다 민망하네요!",
+      "에이, 그렇게 자책하지 마세요. 다들 자기 할 일 하느라 남 신경 쓸 겨를 없어요~",
+      "그렇게 힘드시면 제가 대신 해드릴까요? 아, 괜찮으시구나~"
+    ]
+  };
+
+  function pickTease() {
+    const cat = document.getElementById('teaseCategory').value;
+    const list = teaseData[cat];
+    const randomLine = list[Math.floor(Math.random() * list.length)];
+    document.getElementById('teaseBox').textContent = randomLine;
+  }
+  pickTease();
+
+  // 분노 로그 (SpeechRecognition + LocalStorage)
+  let logs = JSON.parse(localStorage.getItem('boyoung_logs') || '[]');
+  let recognition = null;
+  let isRecording = false;
+
+  function renderLogs() {
+    const container = document.getElementById('logList');
+    container.innerHTML = logs.map((item, idx) => `
+      <div class="log-item">
+        <div>
+          <span class="log-time">${item.time}</span>
+          <span>${item.text}</span>
+        </div>
+        <button onclick="deleteLog(${idx})" style="border:none; background:none; color:#999; font-size:15px; cursor:pointer;">✕</button>
+      </div>
+    `).join('');
+  }
+  renderLogs();
+
+  function addLog(customText) {
+    const input = document.getElementById('logInput');
+    const text = (customText || input.value).trim();
+    if (!text) return;
+    const now = new Date();
+    const timeStr = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    logs.unshift({ time: timeStr, text });
+    localStorage.setItem('boyoung_logs', JSON.stringify(logs));
+    if (!customText) input.value = '';
+    renderLogs();
+    showToast('분노 로그가 저장되었습니다!');
+  }
+
+  function deleteLog(idx) {
+    logs.splice(idx, 1);
+    localStorage.setItem('boyoung_logs', JSON.stringify(logs));
+    renderLogs();
+  }
+
+  function toggleSpeech() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      showToast('이 브라우저에서는 음성 인식을 지원하지 않아 직접 입력해 주세요.');
+      return;
+    }
+    const btn = document.getElementById('micBtn');
+    if (isRecording && recognition) {
+      recognition.stop();
+      return;
+    }
+    recognition = new SpeechRec();
+    recognition.lang = 'ko-KR';
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      isRecording = true;
+      btn.textContent = '🛑 듣는 중... (말씀하세요)';
+      btn.style.background = '#191f28';
+    };
+    recognition.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      addLog(transcript);
+    };
+    recognition.onerror = () => showToast('음성 인식에 실패했습니다. 다시 눌러주세요.');
+    recognition.onend = () => {
+      isRecording = false;
+      btn.textContent = '🎤 음성으로 바로 기록';
+      btn.style.background = 'var(--danger)';
+    };
+    recognition.start();
+  }
+
+  // ==================== TAB 2 LOGIC ====================
+  const foods = [
+    { name: "차가운 연두부 + 오리엔탈 드레싱", tags: ["noSmell", "noMushy", "hairBp"], desc: "데울 필요 없어 냄새 0%! 식물성 단백질과 철분으로 탈모 방어에 딱입니다." },
+    { name: "구운 계란 2알 + 방울토마토", tags: ["noSmell", "noMushy", "hairBp"], desc: "삶은 계란 특유의 비린내가 적고, 탱글한 식감에 단백질·비타민 보충 완료." },
+    { name: "바삭한 김부각 + 닭가슴살 크런치 칩", tags: ["noSmell", "noMushy", "hairBp"], desc: "과자처럼 바삭해서 속 울렁거림 없이 단백질을 채울 수 있습니다." },
+    { name: "무가당 그릭요거트 + 구운 아몬드", tags: ["noSmell", "noMushy", "hairBp"], desc: "차갑고 꾸덕해서 냄새가 전혀 없고, 견과류 아연이 머리카락 빠짐을 막아줍니다." },
+    { name: "시원한 냉모밀 (메밀소바)", tags: ["noSmell", "noMushy", "hairBp"], desc: "뜨거운 국물 냄새가 없어 속이 편하고 수분·염분 보충으로 저혈압 어지러움 예방!" },
+    { name: "아삭한 오이 스틱 + 참치마요 쌈장", tags: ["noSmell", "noMushy", "hairBp"], desc: "물컹함 제로! 수분과 철분·단백질을 동시에 챙기는 초간단 메뉴입니다." },
+    { name: "차가운 콩국수 (소금 간 살짝)", tags: ["noSmell", "noMushy", "hairBp"], desc: "고소하고 시원해서 냄새 부담이 없고, 고단백+염분으로 저혈압에 최고입니다." }
+  ];
+
+  function toggleFilter(btn) {
+    btn.classList.toggle('active');
+  }
+
+  function recommendFood() {
+    const activeTags = Array.from(document.querySelectorAll('#foodFilters .chip.active')).map(c => c.dataset.tag);
+    let filtered = foods.filter(f => activeTags.every(t => f.tags.includes(t)));
+    if (filtered.length === 0) filtered = foods;
+    const pick = filtered[Math.floor(Math.random() * filtered.length)];
+
+    const box = document.getElementById('foodResult');
+    box.innerHTML = `<strong style="font-size:15.5px; color:#008a70;">🍽️ ${pick.name}</strong>\n\n${pick.desc}`;
+    box.style.display = 'block';
+  }
+
+  // 양치 타이머
+  let timerInterval = null;
+  let remainingSec = 1200;
+
+  function updateTimerUI() {
+    const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+    const s = String(remainingSec % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function startTimer(mins) {
+    clearInterval(timerInterval);
+    remainingSec = mins * 60;
+    updateTimerUI();
+    showToast(`${mins}분 타이머 시작! 지금은 칫솔 넣지 마세요.`);
+    timerInterval = setInterval(() => {
+      remainingSec--;
+      updateTimerUI();
+      if (remainingSec <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timerDisplay').textContent = "양치 OK! ✨";
+        showToast('위장이 진정되었습니다. 이제 살살 양치하세요!');
+      }
+    }, 1000);
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    remainingSec = 1200;
+    updateTimerUI();
+  }
+
+  // 연가·조퇴 계산기 (08:10 ~ 16:10 기준)
+  function calcLeave() {
+    const totalDays = parseFloat(document.getElementById('totalDays').value) || 0;
+    const usedDays = parseFloat(document.getElementById('usedDays').value) || 0;
+    const usedHours = parseFloat(document.getElementById('usedHours').value) || 0;
+    const todayLeave = parseInt(document.getElementById('todayLeave').value, 10) || 0;
+
+    const totalHours = totalDays * 8;
+    const currentUsedTotal = (usedDays * 8) + usedHours;
+    const afterTodayRemain = totalHours - currentUsedTotal - todayLeave;
+
+    const remDays = Math.floor(Math.max(0, afterTodayRemain) / 8);
+    const remHours = Math.max(0, afterTodayRemain) % 8;
+
+    // 16:10 기준 퇴근 시각 계산
+    const leaveHour = 16 - todayLeave;
+    const leaveTimeStr = `${String(leaveHour).padStart(2, '0')}:10`;
+
+    document.getElementById('leaveResult').innerHTML = `
+      <div style="font-size:13px; margin-bottom:4px;">오늘 <b>${todayLeave}시간 조퇴</b> 시 실제 퇴근 시각</div>
+      <div style="font-size:22px; font-weight:800; color:#3182f6; margin-bottom:8px;">👉 ${leaveTimeStr} 퇴근!</div>
+      <div style="font-size:13px; color:#333d4b;">오늘 조퇴 포함 남은 연가: <b>${remDays}일 ${remHours}시간</b> (총 ${Math.max(0, afterTodayRemain)}시간)</div>
+    `;
+  }
+  calcLeave();
+
+  // ==================== TAB 3 LOGIC ====================
+  function fillSampleTasks() {
+    document.getElementById('taskInput').value = "공문 접수 처리하기, 학적 변동 확인, 교감쌤 결재 올리기, 행정실 서류 갖다주기, 퇴근 후 떡볶이 재료 사기";
+    sortTasks();
+  }
+
+  function sortTasks() {
+    const raw = document.getElementById('taskInput').value.trim();
+    if (!raw) {
+      showToast('할 일을 대충이라도 적어주세요!');
+      return;
+    }
+    const items = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+    const p1Keys = ['공문', '접수', '결재', '학적', '민원', '보고', '긴급', '오늘'];
+    const p2Keys = ['행정실', '정리', '확인', '행사', '연락', '메일', '서류'];
+
+    const categorized = items.map(text => {
+      if (p1Keys.some(k => text.includes(k))) return { text, rank: 1, label: '1순위·즉시' };
+      if (p2Keys.some(k => text.includes(k))) return { text, rank: 2, label: '2순위·숨돌리고' };
+      return { text, rank: 3, label: '3순위·여유있게' };
+    }).sort((a, b) => a.rank - b.rank);
+
+    const listEl = document.getElementById('taskList');
+    listEl.innerHTML = categorized.map((t, i) => `
+      <label class="task-item" id="taskRow${i}">
+        <input type="checkbox" onchange="document.getElementById('taskRow${i}').classList.toggle('done')" />
+        <span><b class="badge badge-${t.rank}">${t.label}</b> ${t.text}</span>
+      </label>
+    `).join('');
+  }
+
+  // 혀끝 단어 스무고개 DB
+  const wordDB = [
+    { word: "플랫폼 수수료 / 수익 배분(RS)", clues: "수익 가져가는 플랫폼 뉴스 저작권 음원 차트", desc: "콘텐츠나 서비스에서 발생한 수익을 플랫폼과 창작자가 일정 비율로 나누는 구조" },
+    { word: "역류성 식도염 (인후두 이물감)", clues: "목에 뭐 걸린 느낌 구토 토하고 나서 영원히 안 내려오는 느낌", desc: "위산이 식도로 역류해 목에 덩어리가 걸린 듯 답답한 증상" },
+    { word: "기립성 저혈압", clues: "일어날 때 어지러움 눈앞이 핑 도는 거 저혈압", desc: "앉았다가 갑자기 일어설 때 혈압이 순간적으로 떨어져 어지러운 증상" },
+    { word: "객관화 / 메타인지", clues: "내 모습 객관적 보기 자기 자신을 떨어져서 보는 것", desc: "자신의 행동과 상태를 한 발짝 떨어져서 냉정하게 파악하는 능력" },
+    { word: "기브 앤 테이크 (호혜성)", clues: "서로 주고받는 거 받으면 보답하는 것", desc: "호의나 선물을 받았을 때 그에 상응하는 보답을 주고받는 원칙" },
+    { word: "안전 불감증", clues: "재난 대피 안 하는 거 무딘 것 위험을 못 느끼는 것", desc: "위험 요소에 익숙해져 사고나 재난의 심각성을 느끼지 못하는 상태" },
+    { word: "엔저 (엔화 약세)", clues: "일본 돈 싸진 거 여행 갈 때 유리한 환율", desc: "일본 엔화의 가치가 하락해 한국 원화로 환전할 때 유리한 현상" },
+    { word: "휴지기 탈모", clues: "다이어트 살 빠지면서 머리카락 쑥 빠지는 것", desc: "급격한 체중 감량·영양 부족으로 모발이 한꺼번에 휴지기로 넘어가 빠지는 현상" }
+  ];
+
+  function quickWord(keyword) {
+    document.getElementById('wordSearch').value = keyword;
+    searchWord();
+  }
+
+  function searchWord() {
+    const q = document.getElementById('wordSearch').value.trim().toLowerCase();
+    const resEl = document.getElementById('wordResults');
+    if (!q) {
+      resEl.innerHTML = '';
+      return;
+    }
+    const keywords = q.split(/\s+/);
+    const matches = wordDB.filter(item =>
+      keywords.some(k => item.word.toLowerCase().includes(k) || item.clues.includes(k) || item.desc.includes(k))
+    );
+
+    if (matches.length === 0) {
+      resEl.innerHTML = `<div class="result-box">일치하는 단어가 없습니다. 다른 느낌이나 상황을 적어보세요!</div>`;
+      return;
+    }
+
+    resEl.innerHTML = matches.map(m => `
+      <div class="highlight-box">
+        <div style="font-size:16px; font-weight:800; color:#1b4b91;">💡 ${m.word}</div>
+        <div style="font-size:13px; color:#333d4b; margin-top:4px;">${m.desc}</div>
+      </div>
+    `).join('');
+  }
+</script>
+</body>
+</html>
